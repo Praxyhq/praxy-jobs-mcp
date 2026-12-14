@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "praxy-jobs": { "type": "http", "url": "https://praxyjobs.com/mcp" }
+  }
+}

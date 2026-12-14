@@ -1,0 +1,8 @@
+{
+  "name": "praxy-jobs",
+  "version": "1.31.0",
+  "description": "Search open jobs from employer career sites and job boards, with full descriptions and apply links.",
+  "mcpServers": {
+    "praxy-jobs": { "httpUrl": "https://praxyjobs.com/mcp" }
+  }
+}

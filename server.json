@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.praxyjobs/jobs",
+  "title": "Praxy Jobs",
+  "description": "Search open jobs from employer career sites and job boards, with full descriptions and apply links.",
+  "version": "1.31.0",
+  "websiteUrl": "https://praxyjobs.com",
+  "repository": {
+    "url": "https://github.com/Praxyhq/praxy-jobs-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://praxyjobs.com/mcp"
+    }
+  ]
+}
