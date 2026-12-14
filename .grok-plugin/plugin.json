@@ -1,0 +1,9 @@
+{
+  "name": "praxy-jobs",
+  "version": "1.31.0",
+  "description": "Search open jobs from employer career sites and public job boards with Praxy Jobs, with full descriptions and direct apply links.",
+  "author": { "name": "Praxel", "email": "admin@praxy.me", "url": "https://praxyjobs.com" },
+  "homepage": "https://praxyjobs.com/docs/mcp",
+  "license": "MIT",
+  "keywords": ["praxy", "praxy jobs", "praxyjobs"]
+}
