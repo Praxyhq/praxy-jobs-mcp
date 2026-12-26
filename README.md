@@ -16,13 +16,13 @@ All five tools are read-only. Search tools return open jobs only.
 
 | Tool | What it does | Try asking |
 | --- | --- | --- |
-| `search_jobs` | Search open jobs by title, words, company, country, city, remote, job family, skill cluster, experience level, employment type, work arrangement, source, posting date, salary (minimum, currency, period), visa sponsorship, security clearance and language. `semantic_query` matches meaning and needs a Growth or Scale API key. | "Find remote senior data engineer roles posted this week that list a salary." |
-| `get_job` | One job in full, by `job_key` or by a pasted posting URL: complete description text, skills, years of experience, apply link. Also answers for jobs that have closed. | "Tell me more about the first job and what it requires." |
+| `search_jobs` | Search open jobs by title, words, company, country, city, remote, job family, skill cluster, experience level, employment type, work arrangement, source, posting date, salary (minimum, currency, period), visa sponsorship, security clearance and language. Use `title` for a role or `q` for full-text search. The legacy `semantic_query` option is unavailable. | "Find remote senior data engineer roles posted this week that list a salary." |
+| `get_job` | Get skills, experience requirements, an apply link and up to 20,000 characters of description text. Use `job_key` for open or closed jobs. Posting URLs only find open jobs. | "Tell me more about the first job and what it requires." |
 | `jobs_at_company` | Open jobs at one company, using the `company_key` from any result. | "What else is Stripe hiring for?" |
 | `newest_jobs` | Jobs first seen in the last 1h, 6h, 24h, 7d or 31d, newest first, by country and source. | "What new jobs were posted in India in the last 24 hours?" |
 | `job_market_stats` | Totals, source coverage, countries, job families and freshness of the index. | "How many open jobs are there per country?" |
 
-List results are compact rows: title, company, locations, work arrangement, employment type, experience level, `date_posted` (the employer's posting date, when known), first and last seen, structured salary, a short snippet, `apply_url`, `praxy_url`, `source` and `source_kind`. Use `get_job` for the full description.
+List results are compact rows: title, company, locations, work arrangement, employment type, experience level, `date_posted` (the employer's posting date, when known), first and last seen, structured salary, a short snippet, `apply_url`, `praxy_url`, `source` and `source_kind`. Use `get_job` for details. A true `description_truncated` flag means the description continues on the employer site.
 
 **Paging:** pass `limit` (1–100) and `offset`, then follow `next_offset` (null on the last page). `offset + limit` can be at most 300. `total_estimate` is an estimate: totals above 10,000 show as 10,001, and a very broad query may show a lower estimate when the full count would take too long. Keep following `next_offset`.
 
@@ -128,10 +128,10 @@ Bridge with [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) (needs Node
 
 ## Limits and API keys
 
-| Access | Tool calls | Semantic search | Metering |
-| --- | --- | --- | --- |
-| No key | 600 per minute per client | No | Not metered |
-| Praxy Jobs API key | 3,000 per minute per key | Growth or Scale plans | Returned jobs count against the plan's monthly allowance, as on the REST API |
+| Access | Tool calls | Metering |
+| --- | --- | --- |
+| No key | 600 per minute per client | Not metered |
+| Praxy Jobs API key | 3,000 per minute per key | Returned jobs count against the plan's monthly allowance, as on the REST API |
 
 Only tool calls count; connecting and listing tools are free. Over the limit, the tool answers with an error saying how many seconds to wait.
 
